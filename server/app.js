@@ -22,8 +22,8 @@ app.use('/api/projects', require('./routes/projects'));
 app.use('/api/tasks', require('./routes/tasks'));
 app.use('/api/dashboard', require('./routes/dashboard'));
 
-// Serve frontend in production
-if (process.env.NODE_ENV === 'production') {
+// Serve frontend in production (if not on Vercel)
+if (process.env.NODE_ENV === 'production' && !process.env.VERCEL) {
   app.use(express.static(path.join(__dirname, '../client/dist')));
 
   app.get('*', (req, res) =>
@@ -32,7 +32,7 @@ if (process.env.NODE_ENV === 'production') {
     )
   );
 } else {
-  // Basic Route
+  // Basic Route for API / Dev / Vercel
   app.get('/', (req, res) => {
     res.send('TaskFlow Pro API is running...');
   });
