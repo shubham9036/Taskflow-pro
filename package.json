@@ -1,0 +1,10 @@
+{
+  "name": "taskflow-pro-root",
+  "version": "1.0.0",
+  "description": "TaskFlow Pro - Collaborative Project Management System",
+  "scripts": {
+    "start": "cd server && npm start",
+    "build": "cd client && npm install && npm run build && cd ../server && npm install",
+    "dev": "npm run dev --prefix server & npm run dev --prefix client"
+  }
+}
